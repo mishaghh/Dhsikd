@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fluentigo — Викладачі</title>
+  <meta name="theme-color" content="#4A90E2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  
+  <div class="sticky">
+    <a class="btn btn-primary btn-full" href="#trial" id="openChoiceSticky">Записатися на пробний урок</a>
+  </div>
+
+  
+  <header class="topbar" id="top">
+    <div class="container row">
+      <a class="brand" href="index.html"><span class="dot"></span>Fluentigo</a>
+
+      <nav class="nav">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">☰</button>
+        <div class="menu" id="menu">
+          <a href="courses.html">Курси</a>
+          <a href="teachers.html">Викладачі</a>
+          <a href="pricing.html">Пакети</a>
+          <a href="index.html#faq">FAQ</a>
+          <a class="pill" href="#trial" id="openChoiceCta">Записатися на пробний урок</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="trial"></div>
+    
+<section class="section">
+  <div class="container">
+    <h2>Викладачі</h2>
+    <p class="muted">Макет каталогу. Пізніше підставиш реальні фото/біо/відео.</p>
+
+    <div class="grid3" style="margin-top:16px">
+      <article class="box">
+        <div class="ava">A</div>
+        <h3>Анна</h3>
+        <p class="muted">Deutsch • інтеграція • telc/Goethe</p>
+        <p class="muted">Спокійно і структурно. Багато практики.</p>
+        <a class="btn btn-primary btn-full" href="#trial" data-open-choice data-teacher="Анна">Обрати</a>
+      </article>
+
+      <article class="box">
+        <div class="ava">M</div>
+        <h3>Макс</h3>
+        <p class="muted">English • speaking • робота</p>
+        <p class="muted">Мітинги, дзвінки, співбесіди.</p>
+        <a class="btn btn-primary btn-full" href="#trial" data-open-choice data-teacher="Макс">Обрати</a>
+      </article>
+
+      <article class="box">
+        <div class="ava">S</div>
+        <h3>Софі</h3>
+        <p class="muted">Français • фонетика • з нуля</p>
+        <p class="muted">Поставить базу + вимову з першого тижня.</p>
+        <a class="btn btn-primary btn-full" href="#trial" data-open-choice data-teacher="Софі">Обрати</a>
+      </article>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3>Не знаєш кого обрати?</h3>
+      <p class="muted">Натисни — менеджер допоможе підібрати під ціль.</p>
+      <a class="btn btn-ghost" href="#trial" id="openChoiceTeachers">Підібрати з менеджером</a>
+    </div>
+  </div>
+</section>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="container row foot">
+      <div class="muted">© <span id="year"></span> Fluentigo</div>
+      <div class="muted">Зроблено для конверсії • GitHub Pages-ready</div>
+    </div>
+  </footer>
+
+  
+  <!-- Choice modal: self-pick vs manager -->
+  <dialog class="modal" id="choiceModal" aria-labelledby="choiceTitle">
+    <div class="modal__inner">
+      <div class="modal__head">
+        <h3 id="choiceTitle">Як тобі зручніше?</h3>
+        <button class="icon-btn" type="button" data-close="choiceModal" aria-label="Закрити">✕</button>
+      </div>
+
+      <p class="muted">Ти можеш <b>самостійно підібрати</b> формат і пакет за 60 секунд — або <b>написати менеджеру</b>, і ми все пояснимо.</p>
+
+      <div class="choice-grid">
+        <button class="choice-card" type="button" id="startWizardBtn">
+          <div class="choice-card__title">Підібрати самостійно</div>
+          <div class="choice-card__text">Мова → ціль → формат → пакет → (викладач)</div>
+          <div class="choice-card__cta">Почати підбір →</div>
+        </button>
+
+        <a class="choice-card" href="#" id="managerLink">
+          <div class="choice-card__title">Звʼязатися з менеджером</div>
+          <div class="choice-card__text">Постав питання — підберемо варіант і час</div>
+          <div class="choice-card__cta">Написати →</div>
+        </a>
+      </div>
+
+      <div class="modal__foot muted small">Пробний урок — після короткого підбору. Так швидше отримуєш результат.</div>
+    </div>
+  </dialog>
+
+  <!-- Wizard modal (app-like) -->
+  <dialog class="modal modal--wizard" id="wizardModal" aria-labelledby="wizTitle">
+    <div class="modal__inner">
+      <div class="modal__head">
+        <h3 id="wizTitle">Підібрати формат</h3>
+        <button class="icon-btn" type="button" data-close="wizardModal" aria-label="Закрити">✕</button>
+      </div>
+
+      <div class="stepper" aria-label="Кроки">
+        <div class="stepper__bar"><span id="stepBar"></span></div>
+        <div class="stepper__meta"><span id="stepLabel">Крок 1/5</span><span class="muted" id="stepHint">Обери мову</span></div>
+      </div>
+
+      <div class="wiz" id="wiz"></div>
+
+      <div class="wiz-nav">
+        <button class="btn btn-ghost" type="button" id="wizBack" disabled>Назад</button>
+        <button class="btn btn-primary" type="button" id="wizNext">Далі</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fluentigo — Курси</title>
+  <meta name="theme-color" content="#4A90E2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  
+  <div class="sticky">
+    <a class="btn btn-primary btn-full" href="#trial" id="openChoiceSticky">Записатися на пробний урок</a>
+  </div>
+
+  
+  <header class="topbar" id="top">
+    <div class="container row">
+      <a class="brand" href="index.html"><span class="dot"></span>Fluentigo</a>
+
+      <nav class="nav">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">☰</button>
+        <div class="menu" id="menu">
+          <a href="courses.html">Курси</a>
+          <a href="teachers.html">Викладачі</a>
+          <a href="pricing.html">Пакети</a>
+          <a href="index.html#faq">FAQ</a>
+          <a class="pill" href="#trial" id="openChoiceCta">Записатися на пробний урок</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="trial"></div>
+    
+<section class="section">
+  <div class="container">
+    <h2>Курси</h2>
+    <p class="muted">Тут деталі: рівні A1–B2, програми, темп, формат, клуб.</p>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Швидкий старт</h3>
+      <p class="muted">Не хочеш читати — натисни кнопку і пройди підбір за 60 сек.</p>
+      <a class="btn btn-primary" href="#trial" id="openChoiceCourses">Записатися на пробний урок</a>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="groups">
+  <div class="container">
+    <h2>Групи A1–B2</h2>
+    <p class="muted">Набір у групи під мови: німецька / англійська / французька.</p>
+
+    <div class="table">
+      <div class="tr head"><div></div><div><b>Standard</b></div><div><b>Intensive</b></div></div>
+      <div class="tr"><div class="th">Частота</div><div>2 рази/тиждень</div><div>3–4 рази/тиждень</div></div>
+      <div class="tr"><div class="th">Домашка</div><div>10–15 хв/день</div><div>20–30 хв/день</div></div>
+      <div class="tr"><div class="th">Фокус</div><div>стабільно</div><div>під дедлайн</div></div>
+    </div>
+
+    <div class="grid3" style="margin-top:18px">
+      <article class="box"><h3>A1</h3><p class="muted">База: читання/слухання/перші діалоги.</p><a class="link" href="#trial" id="openChoiceA1">Підібрати групу →</a></article>
+      <article class="box"><h3>A2</h3><p class="muted">Більше speaking, часи, реальні ситуації.</p><a class="link" href="#trial" id="openChoiceA2">Підібрати групу →</a></article>
+      <article class="box"><h3>B1–B2</h3><p class="muted">Впевнена розмова, робота/навчання.</p><a class="link" href="#trial" id="openChoiceB">Підібрати групу →</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="club">
+  <div class="container">
+    <h2>Розмовний клуб</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Як проходить</h3>
+        <ul><li>тема + слова</li><li>рольові сценарії</li><li>фідбек по помилках</li></ul>
+      </div>
+      <div class="card">
+        <h3>Кому підійде</h3>
+        <ul><li>“розумію, але мовчу”</li><li>як доповнення до курсу</li><li>підтримка рівня</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2>Індивідуально</h2>
+    <p class="muted">Для 1‑на‑1 краще обрати викладача під ціль.</p>
+    <a class="btn btn-ghost" href="teachers.html">Перейти до викладачів →</a>
+  </div>
+</section>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="container row foot">
+      <div class="muted">© <span id="year"></span> Fluentigo</div>
+      <div class="muted">Зроблено для конверсії • GitHub Pages-ready</div>
+    </div>
+  </footer>
+
+  
+  <!-- Choice modal: self-pick vs manager -->
+  <dialog class="modal" id="choiceModal" aria-labelledby="choiceTitle">
+    <div class="modal__inner">
+      <div class="modal__head">
+        <h3 id="choiceTitle">Як тобі зручніше?</h3>
+        <button class="icon-btn" type="button" data-close="choiceModal" aria-label="Закрити">✕</button>
+      </div>
+
+      <p class="muted">Ти можеш <b>самостійно підібрати</b> формат і пакет за 60 секунд — або <b>написати менеджеру</b>, і ми все пояснимо.</p>
+
+      <div class="choice-grid">
+        <button class="choice-card" type="button" id="startWizardBtn">
+          <div class="choice-card__title">Підібрати самостійно</div>
+          <div class="choice-card__text">Мова → ціль → формат → пакет → (викладач)</div>
+          <div class="choice-card__cta">Почати підбір →</div>
+        </button>
+
+        <a class="choice-card" href="#" id="managerLink">
+          <div class="choice-card__title">Звʼязатися з менеджером</div>
+          <div class="choice-card__text">Постав питання — підберемо варіант і час</div>
+          <div class="choice-card__cta">Написати →</div>
+        </a>
+      </div>
+
+      <div class="modal__foot muted small">Пробний урок — після короткого підбору. Так швидше отримуєш результат.</div>
+    </div>
+  </dialog>
+
+  <!-- Wizard modal (app-like) -->
+  <dialog class="modal modal--wizard" id="wizardModal" aria-labelledby="wizTitle">
+    <div class="modal__inner">
+      <div class="modal__head">
+        <h3 id="wizTitle">Підібрати формат</h3>
+        <button class="icon-btn" type="button" data-close="wizardModal" aria-label="Закрити">✕</button>
+      </div>
+
+      <div class="stepper" aria-label="Кроки">
+        <div class="stepper__bar"><span id="stepBar"></span></div>
+        <div class="stepper__meta"><span id="stepLabel">Крок 1/5</span><span class="muted" id="stepHint">Обери мову</span></div>
+      </div>
+
+      <div class="wiz" id="wiz"></div>
+
+      <div class="wiz-nav">
+        <button class="btn btn-ghost" type="button" id="wizBack" disabled>Назад</button>
+        <button class="btn btn-primary" type="button" id="wizNext">Далі</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fluentigo — Пакети</title>
+  <meta name="theme-color" content="#4A90E2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  
+  <div class="sticky">
+    <a class="btn btn-primary btn-full" href="#trial" id="openChoiceSticky">Записатися на пробний урок</a>
+  </div>
+
+  
+  <header class="topbar" id="top">
+    <div class="container row">
+      <a class="brand" href="index.html"><span class="dot"></span>Fluentigo</a>
+
+      <nav class="nav">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">☰</button>
+        <div class="menu" id="menu">
+          <a href="courses.html">Курси</a>
+          <a href="teachers.html">Викладачі</a>
+          <a href="pricing.html">Пакети</a>
+          <a href="index.html#faq">FAQ</a>
+          <a class="pill" href="#trial" id="openChoiceCta">Записатися на пробний урок</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="trial"></div>
+    
+<section class="section">
+  <div class="container">
+    <h2>Пакети та правила</h2>
+    <p class="muted">Тут — все прозоро: що входить, правила переносу, що краще обрати.</p>
+
+    <div class="grid3" style="margin-top:16px">
+      <article class="box">
+        <h3>Starter</h3>
+        <div class="price">€XX</div>
+        <ul>
+          <li>4 заняття</li>
+          <li>план + домашка</li>
+          <li>1–2 тижні</li>
+        </ul>
+        <a class="btn btn-primary btn-full" href="#trial" id="openChoicePrice1">Підібрати</a>
+      </article>
+
+      <article class="box box-accent">
+        <div class="badge">Найпопулярніше</div>
+        <h3>Standard</h3>
+        <div class="price">€XX</div>
+        <ul>
+          <li>8 занять</li>
+          <li>контроль прогресу</li>
+          <li>4–6 тижнів</li>
+        </ul>
+        <a class="btn btn-primary btn-full" href="#trial" id="openChoicePrice2">Підібрати</a>
+      </article>
+
+      <article class="box">
+        <h3>Intensive</h3>
+        <div class="price">€XX</div>
+        <ul>
+          <li>12 занять</li>
+          <li>під дедлайн/екзамен</li>
+          <li>3–5 тижні</li>
+        </ul>
+        <a class="btn btn-primary btn-full" href="#trial" id="openChoicePrice3">Підібрати</a>
+      </article>
+    </div>
+
+    <details class="details" style="margin-top:18px">
+      <summary>Правила переносу / скасування</summary>
+      <div class="muted">
+        <p><b>Приклад (заміниш під себе):</b></p>
+        <ul>
+          <li>Перенос безкоштовно за 12–24 год до заняття.</li>
+          <li>Матеріали включені в пакет (PDF/конспект/домашка).</li>
+          <li>Групи стартують по набору, місця обмежені.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="container row foot">
+      <div class="muted">© <span id="year"></span> Fluentigo</div>
+      <div class="muted">Зроблено для конверсії • GitHub Pages-ready</div>
+    </div>
+  </footer>
+
+  
+  <!-- Choice modal: self-pick vs manager -->
+  <dialog class="modal" id="choiceModal" aria-labelledby="choiceTitle">
+    <div class="modal__inner">
+      <div class="modal__head">
+        <h3 id="choiceTitle">Як тобі зручніше?</h3>
+        <button class="icon-btn" type="button" data-close="choiceModal" aria-label="Закрити">✕</button>
+      </div>
+
+      <p class="muted">Ти можеш <b>самостійно підібрати</b> формат і пакет за 60 секунд — або <b>написати менеджеру</b>, і ми все пояснимо.</p>
+
+      <div class="choice-grid">
+        <button class="choice-card" type="button" id="startWizardBtn">
+          <div class="choice-card__title">Підібрати самостійно</div>
+          <div class="choice-card__text">Мова → ціль → формат → пакет → (викладач)</div>
+          <div class="choice-card__cta">Почати підбір →</div>
+        </button>
+
+        <a class="choice-card" href="#" id="managerLink">
+          <div class="choice-card__title">Звʼязатися з менеджером</div>
+          <div class="choice-card__text">Постав питання — підберемо варіант і час</div>
+          <div class="choice-card__cta">Написати →</div>
+        </a>
+      </div>
+
+      <div class="modal__foot muted small">Пробний урок — після короткого підбору. Так швидше отримуєш результат.</div>
+    </div>
+  </dialog>
+
+  <!-- Wizard modal (app-like) -->
+  <dialog class="modal modal--wizard" id="wizardModal" aria-labelledby="wizTitle">
+    <div class="modal__inner">
+      <div class="modal__head">
+        <h3 id="wizTitle">Підібрати формат</h3>
+        <button class="icon-btn" type="button" data-close="wizardModal" aria-label="Закрити">✕</button>
+      </div>
+
+      <div class="stepper" aria-label="Кроки">
+        <div class="stepper__bar"><span id="stepBar"></span></div>
+        <div class="stepper__meta"><span id="stepLabel">Крок 1/5</span><span class="muted" id="stepHint">Обери мову</span></div>
+      </div>
+
+      <div class="wiz" id="wiz"></div>
+
+      <div class="wiz-nav">
+        <button class="btn btn-ghost" type="button" id="wizBack" disabled>Назад</button>
+        <button class="btn btn-primary" type="button" id="wizNext">Далі</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
